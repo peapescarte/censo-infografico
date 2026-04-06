@@ -1,0 +1,22 @@
+  .chart-canvas {
+    width: fit-content !important; /* O canvas ocupará toda a largura do contêiner */
+    height: 90% !important; /* O canvas ocupará toda a altura do contêiner */
+  }
+
+  .canvas-container {
+    width: 630px; /* Defina a largura desejada */
+    height: 90%; /* Defina a altura desejada */
+    display: flex;
+    // justify-content: center;
+    align-items: center;
+    text-align: end;
+    gap: 80px;
+  }
+
+  .circle {
+    width: 24px; /* Defina a largura do círculo */
+    height: 24px; /* Defina a altura do círculo */
+    border-radius: 50%; /* Torna o elemento um círculo */
+    display: inline-block; /* Garante que o círculo seja exibido ao lado do texto */
+    margin-right: 8px; /* Espaçamento entre o círculo e o texto */
+  }

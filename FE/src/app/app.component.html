@@ -1,0 +1,69 @@
+<div>
+  <div class="flex flex-col gap-10 justify-center text-center px-10 py-10 ">
+
+    <div class="flex flex-col gap-10 text-start">
+      <div class="text-5xl font-work_sans font-700 text-blue leading-relaxed">Infográfico dinâmico sobre o censo
+        PESCARTE do ano 2023</div>
+      <div class="font-work_sans text-base font-400">Com o objetivo de traçar o perfil dos integrantes das comunidades
+        de pesca artesanal, o Pescarte realiza o Censo da Pesca, que coleta informações sobre a realidade das pessoas
+        pescadoras, analisando dados econômicos, sociais e aspectos ambientais.
+        O último Censo da Pesca foi iniciado no primeiro semestre de 2022 e encerrado no fim de 2023.
+        O levantamento reúne informações da quantidade de pessoas envolvidas na cadeia da pesca, onde estão e como
+        vivem, captando suas necessidades e desafios.
+        A primeira edição do levantamento foi realizada entre os anos de 2014 e 2016, dando origem a artigos
+        científicos, livros e apoio aos agentes de políticas públicas envolvidos na classe da pesca artesanal.
+        As informações levantadas também subsidiam o planejamento didático-pedagógico e a execução dos processos
+        formativos dos educadores socioambientais e dos integrantes das comunidades de pesca, promovendo a organização
+        comunitária e a qualificação profissional dos pescadores e pescadoras.
+        <br><br>Junto às comunidades de pesca artesanal, o PEA Pescarte promove ações colaborativas e democráticas
+        pautadas na economia solidária e no cooperativismo, para a construção de Projetos de Geração de Trabalho e Renda
+        (PGTR’s), que são empreendimentos socioeconômicos, ambientalmente responsáveis para a atuação de pessoas
+        pescadoras e suas famílias em 10 municípios da Bacia de Campos.
+      </div>
+
+    </div>
+
+    <app-general-info></app-general-info>
+
+    <!-- Colocar os filtros aqui -->
+    <div class="flex flex-wrap flex-row gap-4 justify-center">
+      <app-filter selectorLabel="Município" [filterInfo]="cidades" (filterChange)="onFilterChange($event)"></app-filter>
+      <app-filter selectorLabel="Faixa etária" [filterInfo]="idades"
+        (filterChange)="onFilterChange($event)"></app-filter>
+      <app-filter selectorLabel="Cor" [filterInfo]="cor" (filterChange)="onFilterChange($event)"></app-filter>
+      <app-filter selectorLabel="Profissão" [filterInfo]="profissao"
+        (filterChange)="onFilterChange($event)"></app-filter>
+    </div>
+
+    <div *ngIf="graphDataPesca.length !== 0" class="flex justify-center items-center text-center">
+      <app-donut-chart [graphData]="graphDataPesca" [title]="stringTotalPescadores"
+        [secondaryTitle]="stringVivemDaPesca"></app-donut-chart>
+      <app-speech-bubble [graphData]="graphDataPesca" [messages]="{
+          moreA: 'Há {percentage}% mais mulheres pescando do que homens.',
+          moreB: 'Há {percentage}% mais homens pescando do que mulheres.',
+          equal: 'O número de homens e mulheres pescando é igual.'
+        }"></app-speech-bubble>
+    </div>
+
+    <div *ngIf="graphDataProfissao.length !== 0" class="flex justify-center items-center">
+      <app-donut-chart [graphData]="graphDataProfissao" [title]="stringSalarioMedio"
+        [secondaryTitle]="stringProfissaoEscolhida"></app-donut-chart>
+      <app-speech-bubble [graphData]="graphDataProfissao" [messages]="{
+        moreA: 'Mulheres ganham {percentage}% a mais do que homens.',
+        moreB: 'Homens ganham {percentage}% a mais do que mulheres.',
+        equal: 'Homens e mulheres ganham o mesmo.'
+      }"></app-speech-bubble>
+    </div>
+
+    <div *ngIf="graphDataAmbiente.length !== 0" class="flex justify-center items-center">
+      <app-donut-chart [graphData]="graphDataAmbiente" [title]="'Ambiente de pesca'"
+        [secondaryTitle]="''"></app-donut-chart>
+      <app-speech-bubble [graphData]="graphDataAmbiente" [messages]="{
+        moreA: 'Há {percentage}% mais pescadores em água salgada do que em água doce',
+        moreB: 'Há {percentage}% mais pescadores em água doce do que em água salgada',
+        equal: 'O número de pescadores em água doce e salgada é igual'
+      }"></app-speech-bubble>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

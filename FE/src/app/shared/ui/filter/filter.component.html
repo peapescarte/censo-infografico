@@ -1,0 +1,6 @@
+<mat-form-field class="w-[260px]">
+    <mat-label>{{ selectorLabel }}</mat-label>
+    <mat-select [(value)]="selectedValue" (selectionChange)="changeFilter($event)">
+        <mat-option *ngFor="let option of filterInfo.valores" [value]="option.id">{{ option.label }}</mat-option>
+    </mat-select>
+</mat-form-field>

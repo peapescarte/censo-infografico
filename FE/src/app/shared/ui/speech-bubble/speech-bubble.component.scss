@@ -1,0 +1,23 @@
+.speech-bubble {
+    position: relative;
+    background: transparent; /* Remove a cor de fundo */
+    border: 2px solid #008fc4; /* Adiciona uma borda */
+    border-radius: .4em;
+    padding: 10px;
+    max-width: 200px;
+    text-align: center;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 80%; /* Move a setinha mais para a direita */
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+    border-top-color: #008fc4; /* Mantém a cor de fundo da setinha */
+    border-bottom: 0;
+    margin-left: -10px;
+    margin-bottom: -10px;
+}

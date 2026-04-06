@@ -1,0 +1,107 @@
+<div>
+    <!-- Informações gerais -->
+    <div>
+        <button (click)="toggleGeneralInfo()" class="flex items-center">
+            <span [ngClass]="{'transform rotate-180': showGeneralInfo, 'transform rotate-90': !showGeneralInfo}"
+                class="material-icons ml-2 transition-transform duration-300">
+                keyboard_arrow_up
+            </span>
+            <div class="font-work_sans font-700 text-blue text-lg">Informações Gerais</div>
+
+        </button>
+
+        <div *ngIf="showGeneralInfo" class="flex flex-col gap-6 justify-start text-start p-2 pl-4">
+            <div class="flex flex-col gap-2">
+                <div class="font-700">Objetivo</div>
+                <div>Acompanhar o crescimento da população pesqueira, a distribuição geográfica e a evolução de
+                    características sociodemográficas e econômicas da população de pescadores artesanais da Bacia de
+                    Campos</div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <div class="font-700">Tipo de operação estatística</div>
+                <div>Censo demográfico</div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <div class="font-700">População alvo:</div>
+                <div>O censo brasileiro adota o conceito de população residente ou "de direito", ou seja, a população é
+                    enumerada no seu local de residência habitual. Outros países fazem o levantamento da população "de
+                    fato", ou seja, no local em que se encontrava na data de referência do censo.</div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="m-2 border-gray-400">
+
+    <!-- Metodologia -->
+    <div>
+        <button (click)="toggleMetodologyInfo()" class="flex items-center">
+            <span [ngClass]="{'transform rotate-180': showMethodologyInfo, 'transform rotate-90': !showMethodologyInfo}"
+                class="material-icons ml-2 transition-transform duration-300">
+                keyboard_arrow_up
+            </span>
+            <div class="font-work_sans font-700 text-blue text-lg">Metodologia</div>
+
+        </button>
+
+        <div *ngIf="showMethodologyInfo" class="flex flex-col gap-6 justify-start text-start p-2 pl-4">
+            <div>
+                A coleta das informações foi conduzida, em geral, através de entrevista presencial (entrevista direta –
+                face
+                a face – com os moradores do domicílio)
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <div class="font-700">Técnica de coleta</div>
+                <div>Aplicativo proprietário 
+                    <a href="assets/docs/TutorialE-quest.pdf" target="_blank" rel="noopener noreferrer" class="text-blue hover:underline">
+                    e-Quest
+                  </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <div class="font-700">Livro de códigos</div>
+                <div>Responsável por fazer o mapeamento dos campos utilizados nas entrevistas, em que cada pergunta é
+                    representada por um código específico <br>
+                    <a href="https://docs.google.com/spreadsheets/d/18q2zEAA1Z32-LroW6-_Mz6VXVGvbGfGs/edit?usp=drivesdk&ouid=118158002220810782040&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="text-blue hover:underline">
+                    Baixe aqui
+                  </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="m-2 border-gray-400">
+
+    <!-- Sobre nós -->
+    <div>
+        <button (click)="toggleAboutUs()" class="flex items-center">
+            <span [ngClass]="{'transform rotate-180': showAboutUs, 'transform rotate-90': !showAboutUs}"
+                class="material-icons ml-2 transition-transform duration-300">
+                keyboard_arrow_up
+            </span>
+            <div class="font-work_sans font-700 text-blue text-lg">Sobre nós</div>
+
+        </button>
+
+        <div *ngIf="showAboutUs" class="flex flex-col gap-6 justify-start text-start p-2 pl-4">
+            <div class="flex flex-col">
+                <img src="assets/images/pescarte_logo.svg" alt="Ícone pescarte" class="w-32">
+                <a href="https://pescarte.org.br/aplicativos" target="_blank" rel="noopener noreferrer" class="text-blue underline">
+                    Conheça o projeto PEA Pescarte
+                </a>
+                
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <div class="font-700">Desenvolvimento da ferramenta</div>
+                <div>
+                    Esta ferramenta foi desenvolvida pela estudante Maria Eduarda Caixeta, do curso de Ciência da Computação de Sorocaba, na Universidade Federal de São Carlos, sob orientação da professora Sahudy Montenegro.
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

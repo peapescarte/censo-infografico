@@ -1,0 +1,21 @@
+<!-- <div class="flex justify-start"> -->
+    <div class="flex flex-col gap-2 text-center w-full h-[200px]">
+        <div class="canvas-container">
+            <canvas [id]="chartId" class="chart-canvas"></canvas>
+            <div class="flex flex-col text-left">
+                <div class="font-work_sans text-3xl text-blue font-700 pb-10">{{ title }}</div>
+                <div class="flex flex-col gap-6">
+                    <div *ngFor="let data of graphData" class="font-work_sans font-700 text-base">
+                        <div class="flex flex-row items-center">
+                            <span class="circle" [ngStyle]="{'background-color': getColor(data.label)}"></span>
+                            <div>{{ data.label }}</div>
+                        </div>
+                    </div>
+                    <div *ngIf="secondaryTitle !== ''" class="font-work_sans text-base text-black font-700">{{
+                        secondaryTitle }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- </div> -->
